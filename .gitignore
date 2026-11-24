@@ -1,0 +1,8 @@
+# Secrets: never commit these
+.env
+
+# Python's cache files
+__pycache__/
+
+# Mac junk
+.DS_Store
