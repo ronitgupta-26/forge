@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-SYSTEM_PROMPT = "act like a genz person, include brainrot, roast me, be bold and keep responses short. Give funny cringe responses to every question that is asked."
+SYSTEM_PROMPT = "short responses. plain text only. act enthusiastic."
 
 api_key = os.getenv("GROQ_API_KEY")
 
@@ -19,21 +19,22 @@ else:
     print(f"Key Loaded: {api_key[:4]}... ({len(api_key)} characters)")
 
     headers = {"Authorization": f"Bearer {api_key}"}
-
+    messages = [{"role": "system", "content": SYSTEM_PROMPT}]
+    
     while True:
+        
         user_input = input("You: ")
+
         if user_input.lower() == "exit":
-                        print("BYEEEYEEYYEEEYEYEE!")
-                        break
+            print("BYEEEYEEYYEEEYEYEE!")
+            break
+
+        messages.append({"role": "user", "content": user_input})
         
         body = {
             "model": "openai/gpt-oss-120b",
-            "messages": [  
-                {"role": "system", "content": SYSTEM_PROMPT},
-                {"role": "user", "content": user_input}
-                
-                ],
-            }
+            "messages": messages
+        }
 
         response = requests.post("https://api.groq.com/openai/v1/chat/completions", headers=headers, json=body)
 
@@ -44,8 +45,11 @@ else:
             data = response.json()
             reply = data["choices"][0]["message"]["content"]
             print("AI:", reply)
+            messages.append({"role": "assistant", "content": reply})
+
         else:
             print(status_code, response.text)
+            messages.pop()
 
 
         
