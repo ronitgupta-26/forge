@@ -23,7 +23,7 @@ You need Python 3.10 or newer and a free [Groq](https://console.groq.com) accoun
 1. Download the project:
 
    ```
-   git clone <link coming soon>
+   git clone https://github.com/ronitgupta-26/forge.git
    cd forge
    ```
 
